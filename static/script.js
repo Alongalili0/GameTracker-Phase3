@@ -1,4 +1,4 @@
-import { isDemo, service } from "./api.js";
+import { service } from "./api.js";
 
 const $ = selector => document.querySelector(selector);
 const view = $("#view");
@@ -147,7 +147,6 @@ function render() {
   if (genre && !availableGames.some(entry => entry.genre === genre)) genre = "";
   if (sessionGame && !data.sessions.some(session => session.game_id === Number(sessionGame))) sessionGame = "";
   activePage = page;
-  $("#breadcrumb").textContent = labels[page];
   document.title = labels[page] + " · Game Tracker";
   document.querySelectorAll("nav a").forEach(link => {
     if (link.hash === "#" + page) link.setAttribute("aria-current", "page");
@@ -266,7 +265,6 @@ async function load(message = "") {
   }
 }
 
-$("#mode").hidden = !isDemo;
 $("#sign-out").addEventListener("click", async event => {
   if (busy) return;
   busy = true;

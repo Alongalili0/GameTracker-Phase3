@@ -33,7 +33,6 @@ nav a { color: var(--muted); text-decoration: none; padding: .5rem; border-radiu
 nav a:hover, nav a[aria-current] { color: white; background: #343a45; }
 .account { border-top: 1px solid var(--border); padding-top: .75rem; overflow-wrap: anywhere; }
 .account strong { display: block; }
-.topbar { display: flex; justify-content: space-between; gap: .75rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
 .content { max-width: 1050px; margin: auto; padding: 1.25rem; }
 
 .page-heading, .section-heading, .dialog-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
