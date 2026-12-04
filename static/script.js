@@ -1,4 +1,4 @@
-﻿import { isDemo, service } from "./api.js";
+import { isDemo, service } from "./api.js";
 
 const $ = selector => document.querySelector(selector);
 const view = $("#view");
@@ -51,10 +51,8 @@ function empty(title, details, action = "") {
 
 function tile(entry) {
   const libraryEntry = owned(entry.game_id);
-  const tint = Number(entry.game_id) % 4;
   const developers = (entry.developers ?? []).map(developer => developer.developer_name).join(", ");
-  return '<article class="game-card"><button class="cover tone-' + tint + '" data-action="details" data-id="' + entry.game_id +
-    '" aria-label="View ' + escape(entry.title) + '"><span aria-hidden="true">✦</span></button><div class="game-info">' +
+  return '<article class="game-card"><div class="game-info">' +
     '<h3><button class="title-button" data-action="details" data-id="' + entry.game_id + '">' + escape(entry.title) + '</button></h3>' +
     '<p>' + escape(developers || "Unknown developer") + '</p><div class="game-footer"><span class="tag">' + escape(entry.genre || "Uncategorized") +
     '</span>' + (libraryEntry ? '<span>' + duration(libraryEntry.minutes_played) + ' played</span>' :
@@ -69,7 +67,7 @@ function activity(entries, actions = false) {
   if (!entries.length) return empty("No sessions to show", "Log a session to start tracking your playtime.");
   return '<div class="activity">' + entries.map(session => {
     const entry = game(session.game_id);
-    return '<div class="activity-row"><div class="activity-game"><span class="activity-icon" aria-hidden="true">◷</span><div>' +
+    return '<div class="activity-row"><div class="activity-game"><div>' +
       '<strong>' + escape(entry?.title || "Unknown game") + '</strong><span>' + formattedDate(session.start_time) +
       '</span></div></div><span class="duration">' + duration(session.minutes_played) + '</span>' + (actions ?
         '<div class="row-actions"><button class="secondary small" data-action="edit" data-id="' + session.session_id +
@@ -83,13 +81,11 @@ function dashboard() {
   const total = data.library.reduce((sum, entry) => sum + Number(entry.minutes_played), 0);
   const games = [...data.library].sort((a, b) => (b.last_played ?? 0) - (a.last_played ?? 0))
     .slice(0, 3).map(entry => game(entry.game_id)).filter(Boolean);
-  return '<section class="hero"><div><span class="hero-kicker">YOUR GAMING ACTIVITY</span><h1>Welcome back,<br>' +
-    escape(data.user.username) + '.</h1><p>Keep track of your games and the time you spend playing.</p>' +
-    '<button class="primary" data-action="log">+ Log a session</button></div><div class="hero-art" aria-hidden="true"><i></i><b>✦</b></div></section>' +
+  return heading("Dashboard", "Signed in as " + escape(data.user.username),
+    '<button class="primary" data-action="log">Log a session</button>') +
     '<section class="stats" aria-label="Gaming statistics">' +
-    [['▤', data.library.length, "Games in library"], ['◷', duration(total), "Library playtime"], ['◫', sessions.length, "Sessions logged"]]
-      .map(([icon, value, label]) => '<div class="stat"><span class="stat-icon" aria-hidden="true">' + icon +
-        '</span><div><strong>' + value + '</strong><span>' + label + '</span></div></div>').join("") + '</section>' +
+    [[data.library.length, "Games in library"], [duration(total), "Library playtime"], [sessions.length, "Sessions logged"]]
+      .map(([value, label]) => '<div class="stat"><span>' + label + '</span><strong>' + value + '</strong></div>').join("") + '</section>' +
     '<section class="section"><div class="section-heading"><h2>My library</h2><a href="#library">View library</a></div>' +
     gameGrid(games, empty("Your library is empty", "Add a game from the catalog to get started.", '<a href="#catalog">Browse games</a>')) +
     '</section><section class="section"><div class="section-heading"><h2>Recent sessions</h2><a href="#sessions">View sessions</a></div>' +
@@ -261,7 +257,6 @@ async function load(message = "") {
     data = await service.load();
     $("#account").hidden = false;
     $("#username").textContent = data.user.username;
-    $("#avatar").textContent = data.user.username.charAt(0).toUpperCase();
     render();
     $("#status").textContent = message;
   } catch (error) {

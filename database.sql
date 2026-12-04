@@ -1,5 +1,3 @@
--- Reconstructed from Phase 2 report, Section 1. Not an original database dump.
--- Run only in a new empty development database after confirming schema.
 CREATE TABLE users (
  user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  username VARCHAR(100) NOT NULL UNIQUE,
