@@ -7,10 +7,11 @@ CSE 412, Group 32. Game Tracker lets you manage a game library, find games by ti
 From the GameTracker folder, run:
 
 ```powershell
-python -m http.server 8000 --bind 127.0.0.1
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-Open http://127.0.0.1:8000/templates/login.html and click **Enter demo**. Try adding a game from **Browse games**, logging a session, and editing or deleting it under **Sessions**. You can see the updated playtime on the dashboard. Removing a game from your library keeps its session history.
+Open http://127.0.0.1 and click **Enter demo**. Try adding a game from **Browse games**, logging a session, and editing or deleting it under **Sessions**. You can see the updated playtime on the dashboard. Removing a game from your library keeps its session history.
 
 The demo saves changes in your browser.
 
@@ -23,12 +24,12 @@ python -m pip install -r requirements.txt
 $env:DATABASE_URL = "postgresql://USER:PASSWORD@127.0.0.1:5432/game_tracker"
 $env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
 python -m flask --app app init-db --sample-games
-python -m flask --app app run
+python app.py
 ```
 
 Replace the example connection string with your database details. Run `init-db` once on an empty database. The `--sample-games` flag adds six games to browse. If your database already has the tables, skip initialization.
 
-Open http://127.0.0.1:5000 and create an account. Set `COOKIE_SECURE=1` if serving the app over HTTPS.
+Open http://127.0.0.1 and create an account. Set `COOKIE_SECURE=1` if serving the app over HTTPS.
 
 ## API
 

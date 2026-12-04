@@ -80,6 +80,8 @@ def disable_api_cache(response):
 
 def page(name):
     html = (root / "templates" / name).read_text(encoding="utf-8-sig")
+    if not os.environ.get("DATABASE_URL"):
+        return html
     return html.replace(
         '<meta name="game-tracker-api" content="">',
         '<meta name="game-tracker-api" content="/api">',
@@ -390,3 +392,7 @@ def init_db(sample_games):
         if sample_games:
             cursor.execute((root / "sample_games.sql").read_text(encoding="utf-8-sig"))
     click.echo("Database initialized.")
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=80)
