@@ -1,0 +1,12 @@
+references/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.mp4
+*.dump
+*.backup
+.DS_Store
