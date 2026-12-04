@@ -1,4 +1,4 @@
-﻿# Game Tracker
+# Game Tracker
 
 CSE 412, Group 32. Game Tracker lets you manage a game library, find games by title or developer, and track how much time you spend playing.
 
@@ -14,9 +14,25 @@ Open http://127.0.0.1:8000/templates/login.html and click **Enter demo**. Try ad
 
 The demo saves changes in your browser.
 
-## Connect the backend
+## Run with PostgreSQL
 
-Serve the frontend and API from the same origin. Set the `game-tracker-api` meta tag to `/api` in both HTML templates. The frontend calls these routes through `static/api.js`.
+Create an empty database in PostgreSQL. From the GameTracker folder, run:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:DATABASE_URL = "postgresql://USER:PASSWORD@127.0.0.1:5432/game_tracker"
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+python -m flask --app app init-db --sample-games
+python -m flask --app app run
+```
+
+Replace the example connection string with your database details. Run `init-db` once on an empty database. The `--sample-games` flag adds six games to browse. If your database already has the tables, skip initialization.
+
+Open http://127.0.0.1:5000 and create an account. Set `COOKIE_SECURE=1` if serving the app over HTTPS.
+
+## API
+
+The Flask app serves the frontend and API together. The frontend calls these routes through `static/api.js`.
 
 | Method | Route | JSON body |
 | --- | --- | --- |
