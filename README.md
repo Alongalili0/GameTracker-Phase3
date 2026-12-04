@@ -32,32 +32,4 @@ Serve the frontend and API from the same origin. Set the `game-tracker-api` meta
 
 Return `204` for successful writes. Login and registration set a session cookie, and logout clears it. Return `401` if the user needs to sign in and send errors as JSON with a `message` field.
 
-Example response from `GET /api/workspace`:
-
-```json
-{
-  "user": { "user_id": 1, "username": "Player" },
-  "catalog": [
-    {
-      "game_id": 106,
-      "title": "Hollow Knight",
-      "genre": "Metroidvania",
-      "developers": [{ "developer_id": 4, "developer_name": "Team Cherry" }]
-    }
-  ],
-  "library": [{ "game_id": 106, "minutes_played": 60, "last_played": 1793966400 }],
-  "sessions": [
-    {
-      "session_id": 1,
-      "game_id": 106,
-      "start_time": 1793962800,
-      "stop_time": 1793966400,
-      "minutes_played": 60
-    }
-  ]
-}
-```
-
 Use numbers for IDs, minutes, and Unix timestamps in seconds. Unknown timestamps can be `null`. The backend handles password hashing, request protection, user access, and playtime updates. The demo rounds elapsed time down to whole minutes.
-
-`database.sql` was reconstructed from the Phase 2 report. Check it against the team's PostgreSQL schema before using it. The Phase 3 video needs to show queries and changes against the connected database.
