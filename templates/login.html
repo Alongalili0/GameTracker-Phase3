@@ -1,0 +1,31 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="game-tracker-api" content="">
+  <title>Sign in · Game Tracker</title>
+  <link rel="stylesheet" href="../static/style.css">
+  <script type="module" src="../static/auth.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="brand"><span class="mark" aria-hidden="true">✦</span> Game Tracker</div>
+    <h1 id="auth-title">Sign in</h1>
+    <div id="demo-auth" hidden>
+      <p>Explore a sample library and log playtime. Your changes stay in this browser.</p>
+      <button class="primary" id="demo-login">Enter demo</button>
+    </div>
+    <div id="live-auth" hidden>
+      <form id="auth-form">
+        <label id="username-field" hidden>Username <input name="username" maxlength="100" autocomplete="username"></label>
+        <label>Email <input name="email" type="email" maxlength="255" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" id="auth-submit">Sign in</button>
+      </form>
+      <button class="text-button" id="auth-toggle" type="button">Create an account</button>
+    </div>
+    <p id="auth-error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
