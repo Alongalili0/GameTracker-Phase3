@@ -1,40 +1,42 @@
 ﻿# Game Tracker
 
-Game Tracker is the CSE 412 Group 32 game library and playtime tracker. The frontend is built with HTML, CSS, and JavaScript.
+CSE 412, Group 32. Game Tracker lets you manage a game library, find games by title or developer, and track how much time you spend playing.
 
-## Run the frontend demo
+## Run the demo
 
-From the GameTracker directory, run:
+From the GameTracker folder, run:
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/templates/login.html and select **Enter demo**. The sample catalog and session history are browser-local. Signing out closes the demo session. The saved library and sessions remain on the same browser and origin.
+Open http://127.0.0.1:8000/templates/login.html and click **Enter demo**. Try adding a game from **Browse games**, logging a session, and editing or deleting it under **Sessions**. You can see the updated playtime on the dashboard. Removing a game from your library keeps its session history.
 
-To walk through the main frontend flows, open **Browse games**, search for a title or developer, and add a game. Open **My library**, select the game, and log a session. Open **Sessions** to edit the duration by changing the end time or delete the session. Check the dashboard and game details after each change. Removing a game removes ownership while preserving its session history. Adding it again restores that history to its library playtime.
+The demo saves changes in your browser.
 
-## Backend handoff
+## Connect the backend
 
-The frontend uses one adapter, [static/api.js](static/api.js). Serve both pages from the same origin as the backend, with the current page and static asset paths or equivalent routes. Set the `game-tracker-api` meta value to `/api` in both templates to enable real login and registration forms and switch to HTTP requests.
+Serve the frontend and API from the same origin. Set the `game-tracker-api` meta tag to `/api` in both HTML templates. The frontend calls these routes through `static/api.js`.
 
-The following contract is proposed for the backend teammate. It follows the Phase 2 DDL field names. All IDs, durations, and timestamps in JSON are numbers. Timestamps are Unix seconds, and an unknown timestamp can be null. Use JSON with a `message` string for non-success responses. Return 401 for a missing or expired login.
-
-| Method and path relative to API base | Request | Success |
+| Method | Route | JSON body |
 | --- | --- | --- |
-| POST /auth/register | JSON with username, email, password | 204 and authenticated session cookie |
-| POST /auth/login | JSON with email, password | 204 and authenticated session cookie |
-| POST /auth/logout | Empty body | 204 and cleared session cookie |
-| GET /workspace | None | 200 and workspace JSON below |
-| PUT /library/:gameId | Empty body | 204 after adding the game to the current user's library |
-| DELETE /library/:gameId | Empty body | 204 after removing the current user's ownership record |
-| POST /sessions | JSON with game_id, start_time, stop_time | 204 after creating the session |
-| PATCH /sessions/:sessionId | JSON with game_id, start_time, stop_time | 204 after updating the session |
-| DELETE /sessions/:sessionId | Empty body | 204 after deleting the session |
+| POST | /api/auth/register | username, email, password |
+| POST | /api/auth/login | email, password |
+| POST | /api/auth/logout | |
+| GET | /api/workspace | |
+| PUT | /api/library/:gameId | |
+| DELETE | /api/library/:gameId | |
+| POST | /api/sessions | game_id, start_time, stop_time |
+| PATCH | /api/sessions/:sessionId | game_id, start_time, stop_time |
+| DELETE | /api/sessions/:sessionId | |
+
+Return `204` for successful writes. Login and registration set a session cookie, and logout clears it. Return `401` if the user needs to sign in and send errors as JSON with a `message` field.
+
+Example response from `GET /api/workspace`:
 
 ```json
 {
-  "user": { "user_id": 1, "username": "Example Player" },
+  "user": { "user_id": 1, "username": "Player" },
   "catalog": [
     {
       "game_id": 106,
@@ -56,6 +58,6 @@ The following contract is proposed for the backend teammate. It follows the Phas
 }
 ```
 
-The backend should validate inputs and scope all library and session operations to the authenticated user. The backend owns password hashing, session cookies, and CSRF protection for mutations. With an Origin-based policy, validate the Origin header on every write and allow only the app's origin. The browser adapter sends request bodies as JSON where present. Use parameterized SQL and update affected playtime totals and last-played times transactionally. The demo derives totals from session history and floors the elapsed time to whole minutes. It requires ownership when logging a new session or moving one to another game. Existing sessions remain editable for their original game after removal. Confirm those semantics before integration.
+Use numbers for IDs, minutes, and Unix timestamps in seconds. Unknown timestamps can be `null`. The backend handles password hashing, request protection, user access, and playtime updates. The demo rounds elapsed time down to whole minutes.
 
-The bundled `database.sql` reconstructs the Phase 2 report DDL. Confirm it against the team's actual PostgreSQL schema. The coursework in `references/` stays local and is excluded by `.gitignore`. The Phase 3 submission demo requires live database query, insert, update, and delete evidence with the integrated backend.
+`database.sql` was reconstructed from the Phase 2 report. Check it against the team's PostgreSQL schema before using it. The Phase 3 video needs to show queries and changes against the connected database.
